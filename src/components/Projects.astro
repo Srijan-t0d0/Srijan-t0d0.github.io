@@ -15,6 +15,10 @@ const featured = [
     github: null,
     live: null,
     favicon: "/vubo-favicon.ico",
+    demo: {
+      src: "https://media.bysrijan.com/vubo-demo.mp4",
+      poster: "https://media.bysrijan.com/vubo-demo-poster.jpg",
+    },
     highlight: "Lead Engineer · 7-person team · 45+ AI models",
   },
   {
@@ -145,6 +149,21 @@ const other = [
               </div>
             </div>
 
+            {"demo" in project && project.demo && (
+              <button
+                type="button"
+                data-demo-open={project.demo.src}
+                data-demo-poster={project.demo.poster}
+                data-demo-title={`${project.title} product demo`}
+                class="group/demo inline-flex items-center gap-2 shrink-0 py-1.5 px-3 rounded-lg border border-accent/25 hover:border-accent/50 hover:bg-accent/5 transition-all duration-300 cursor-pointer"
+              >
+                <svg class="w-3 h-3 text-accent-light" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span class="font-mono text-[11px] text-text-muted group-hover/demo:text-accent-light transition-colors tracking-wider">Watch demo</span>
+              </button>
+            )}
+
             {project.live && (
               <a
                 href={project.live}
@@ -270,3 +289,56 @@ const other = [
 
   </div>
 </section>
+
+<dialog
+  id="demo-modal"
+  class="demo-modal m-auto w-[min(92vw,1280px)] max-h-[92vh] p-0 rounded-2xl border border-border-subtle/50 bg-bg-primary text-text-primary shadow-2xl shadow-black/60 overflow-hidden"
+  aria-labelledby="demo-modal-title"
+>
+  <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-border-subtle/40">
+    <span id="demo-modal-title" class="font-mono text-xs text-text-muted tracking-wide">Product demo</span>
+    <button
+      type="button"
+      data-demo-close
+      class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-secondary/60 transition-colors cursor-pointer"
+      aria-label="Close demo"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <video id="demo-modal-video" class="block w-full aspect-video bg-black" controls playsinline preload="none"></video>
+</dialog>
+
+<style>
+  .demo-modal::backdrop {
+    background: rgb(0 0 0 / 0.75);
+    backdrop-filter: blur(4px);
+  }
+</style>
+
+<script>
+  const modal = document.getElementById("demo-modal") as HTMLDialogElement;
+  const video = document.getElementById("demo-modal-video") as HTMLVideoElement;
+  const title = document.getElementById("demo-modal-title")!;
+
+  document.querySelectorAll<HTMLButtonElement>("[data-demo-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // Nothing downloads until someone opens the modal.
+      if (video.getAttribute("src") !== btn.dataset.demoOpen) {
+        video.src = btn.dataset.demoOpen!;
+        video.poster = btn.dataset.demoPoster ?? "";
+      }
+      title.textContent = btn.dataset.demoTitle ?? "Product demo";
+      modal.showModal();
+      video.play().catch(() => {});
+    });
+  });
+
+  modal.querySelector("[data-demo-close]")!.addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close(); // click on the backdrop
+  });
+  modal.addEventListener("close", () => video.pause());
+</script>

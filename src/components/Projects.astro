@@ -22,33 +22,31 @@ const featured = [
     highlight: "Lead Engineer · 7-person team · 45+ AI models",
   },
   {
-    title: "Social Claw",
-    role: "Sole Developer",
+    title: "PostHop",
     metrics: [
-      { value: "80+", label: "Backend Tests" },
-      { value: "4-tier", label: "Billing" },
-      { value: "Solo", label: "End to End" },
+      { value: "7", label: "Platform Integrations" },
+      { value: "MCP", label: "Agent Tool Server" },
+      { value: "Claude", label: "AI DM Automations" },
     ],
     problem: "Small creators juggle 4+ social platforms manually. Posting, responding to DMs, and tracking engagement is a full-time job.",
     solution: "Built a full production SaaS solo: multi-platform post composer with media uploads via Cloudflare R2, keyword-triggered DM automation engine with follow-gating and tracked links, interactive calendar/queue, and 4-tier subscription billing via Polar.",
-    impact: "Production SaaS with multi-platform scheduling, keyword-triggered DM automation, 4-tier subscription billing, 80+ backend tests, and a full CI/CD pipeline.",
+    impact: "Production SaaS with multi-platform scheduling, keyword-triggered DM automation, Claude-powered DM writing and keyword suggestions, an MCP server so AI agents can post and run automations, 4-tier subscription billing, and a full CI/CD pipeline.",
     tech: ["Next.js 16", "Convex", "TypeScript", "Better Auth", "Turborepo", "Polar", "Cloudflare R2", "TanStack Form", "Vitest"],
     github: null,
     live: "https://posthop.app",
     favicon: "https://posthop.app/icon.svg",
-    highlight: "Multi-platform scheduling · DM automation · 80+ tests · Solo",
+    highlight: "7 platforms · MCP server · Claude-powered DM automation",
   },
   {
     title: "Internet Mindmap",
-    role: "Sole Developer",
     metrics: [
-      { value: "$0", label: "Monthly Cost" },
-      { value: "RAG", label: "AI Search" },
-      { value: "Full", label: "Stack Monorepo" },
+      { value: "41", label: "Retrieval Eval Cases" },
+      { value: "Hybrid", label: "Vector + Keyword Search" },
+      { value: "$0", label: "Monthly Infra" },
     ],
     problem: "We browse hundreds of pages but forget most of what we read. Bookmarks are flat lists with no connections or search.",
     solution: "Chrome extension saves any page. A Cloudflare Workflow extracts content, generates 768-dim embeddings via EmbeddingGemma-300M with HNSW indexing, chunks long articles, and auto-tags using Qwen 3. RAG chat uses HyDE (hypothetical answer embedding) and CRAG (retry with query rewriting) for high-relevance retrieval. A migration-proof embedding registry lets you swap models with zero downtime.",
-    impact: "Full-stack AI product with a complete RAG pipeline — from content capture to vector search to streamed chat with source citations. Tag-graph hops surface related items beyond vector similarity.",
+    impact: "Full-stack AI product with a complete RAG pipeline — from content capture to vector search to streamed chat with source citations. Tag-graph hops surface related items beyond vector similarity, and a 41-case retrieval eval runs against a sandboxed PGlite copy before any reindex ships.",
     tech: ["Next.js 15", "Hono", "Neon Postgres", "pgvector", "Workers AI", "Drizzle ORM", "Vercel AI SDK", "WXT", "Cloudflare Workflows"],
     github: null,
     live: "https://internet-mindmap.vercel.app",
@@ -143,9 +141,11 @@ const other = [
                 <h3 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-[-0.025em] leading-tight">
                   {project.title}
                 </h3>
-                <p class="text-[11px] sm:text-xs font-mono text-accent-light/60 mt-1.5 tracking-wide">
-                  {project.role}
-                </p>
+                {"role" in project && project.role && (
+                  <p class="text-[11px] sm:text-xs font-mono text-accent-light/60 mt-1.5 tracking-wide">
+                    {project.role}
+                  </p>
+                )}
               </div>
             </div>
 

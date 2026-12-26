@@ -15,10 +15,8 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
     <div class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-5 py-3.5 rounded-2xl border border-border-subtle bg-bg-secondary/40 mb-8 text-sm">
       <span class="flex items-center gap-2 font-medium text-text-primary">
         <span class="w-2 h-2 rounded-full bg-green animate-pulse-dot"></span>
-        Open to work
+        Open to conversations
       </span>
-      <span class="hidden sm:block w-px h-4 bg-border-subtle"></span>
-      <span class="text-text-muted">Founding Engineer roles</span>
       <span class="hidden sm:block w-px h-4 bg-border-subtle"></span>
       <span class="text-text-muted">Remote only</span>
     </div>
@@ -31,7 +29,7 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
       href="https://cal.com/srijan-dev"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-press inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-bg-primary rounded-full text-sm font-medium transition-all duration-200 hover:shadow-lg hover:shadow-accent/20 mb-10"
+      class="btn-press inline-flex items-center gap-2 px-6 py-3 bg-accent-light hover:brightness-110 text-bg-primary rounded-full text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-accent/20 mb-10"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -77,7 +75,7 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
       <div class="text-center pt-2">
         <button
           type="submit"
-          class="btn-press inline-flex items-center gap-2 px-8 py-3 bg-accent hover:bg-accent-light text-white rounded-full text-sm font-medium transition-all duration-200 hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="btn-press inline-flex items-center gap-2 px-8 py-3 bg-accent-light hover:brightness-110 text-bg-primary rounded-full text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -113,18 +111,40 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
       </a>
       <a
         href={emailHref}
+        id="copy-email"
+        data-email="srijandev01@gmail.com"
+        title="Click to copy srijandev01@gmail.com"
         class="btn-press inline-flex items-center gap-2 px-6 py-3 border border-border-subtle hover:border-accent/40 text-text-secondary hover:text-text-primary rounded-full text-sm font-medium transition-all duration-200"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21.75 6.75v10.5A2.25 2.25 0 0 1 19.5 19.5h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m18 0A2.25 2.25 0 0 0 19.5 4.5h-15A2.25 2.25 0 0 0 2.25 6.75m18 0-9 6-9-6" />
         </svg>
-        Mail me
+        <span class="copy-swap" aria-live="polite"><span class="copy-idle">Copy email</span><span class="copy-done" aria-hidden="true">Copied! ✌️</span></span>
       </a>
     </div>
   </div>
 </section>
 
 <script>
+  // ─── Click-to-copy email (falls back to mailto if clipboard is unavailable) ──
+  const copyBtn = document.getElementById("copy-email") as HTMLAnchorElement | null;
+    let copyReset: number | undefined;
+  copyBtn?.addEventListener("click", async (e) => {
+    const email = copyBtn.dataset.email;
+    if (!email || !navigator.clipboard) return; // let mailto: handle it
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.classList.add("is-copied", "border-accent/60", "text-accent-light");
+      clearTimeout(copyReset);
+      copyReset = window.setTimeout(() => {
+        copyBtn.classList.remove("is-copied", "border-accent/60", "text-accent-light");
+      }, 2200);
+    } catch {
+      window.location.href = copyBtn.href;
+    }
+  });
+
   const WORKER_URL = "https://portfolio-contact.chaturchacharost.workers.dev";
 
   const form = document.getElementById("contact-form");

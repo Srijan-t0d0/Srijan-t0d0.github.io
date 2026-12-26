@@ -15,17 +15,17 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
     <!-- Name — left-aligned, accent color instead of gradient text -->
     <h1 class="animate-fade-up delay-100 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none mb-6">
       Hi, I'm
-      <span class="text-accent-light"> Srijan</span>
+      <span class="sparkle-wrap text-accent-light" id="hero-name"><span class="sparkle-text">Srijan</span></span>
     </h1>
 
     <!-- One-liner intro — punchy, quick to scan -->
     <p class="animate-fade-up delay-200 text-lg sm:text-xl md:text-2xl text-text-secondary font-light max-w-2xl mb-5 leading-snug">
-      Founding engineer at Vubo. Now building MakeItSync at HeaveCorp.
+      Engineer at HeaveCorp. Previously founding and lead engineer at Vubo.
     </p>
 
     <!-- Credential + availability -->
     <p class="animate-fade-up delay-400 text-sm sm:text-base text-text-muted max-w-2xl mb-8 leading-relaxed">
-      8 SaaS products shipped end to end. Open to remote founding engineer roles. Full-time, available now.
+      8 SaaS products shipped end to end. Open to conversations.
     </p>
 
     <!-- Stat badges -->
@@ -52,7 +52,7 @@ const emailHref = "mailto:srijandev01@gmail.com?subject=Hello%20Srijan";
     <div class="animate-fade-up delay-600 flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
       <a
         href="#projects"
-        class="btn-press group inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-dark text-bg-primary rounded-full text-sm font-medium transition-all duration-200 hover:shadow-lg hover:shadow-accent/20"
+        class="btn-press group inline-flex items-center gap-2 px-6 py-3 bg-accent-light hover:brightness-110 text-bg-primary rounded-full text-sm font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-accent/20"
       >
         View my work
         <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,6 +85,7 @@ const FS = `
   uniform vec2  u_mouse;
   uniform vec2  u_click;   // click position in UV space
   uniform float u_ctime;   // seconds since last click
+  uniform float u_party;   // 0 → normal, 1 → rainbow party mode (Konami code)
 
   vec2 hash2(vec2 p) {
     p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -153,9 +154,14 @@ const FS = `
     vec3 mid    = vec3(0.038,  0.110,  0.078);   // deep emerald shadow
     vec3 accent = vec3(0.086,  0.788,  0.541);   // #16c98a
 
+    // Party mode — swap the green for a cycling rainbow
+    vec3 rainbow = 0.5 + 0.5 * cos(6.28318 * (f * 2.5 + uv.x * 0.9 + uv.y * 0.4 + u_time * 0.15 + vec3(0.0, 0.33, 0.67)));
+    accent = mix(accent, rainbow, u_party);
+    mid    = mix(mid, rainbow * 0.35, u_party);
+
     vec3 col = base;
     col = mix(col, mid,    smoothstep(0.42, 0.62, f) * 0.80);
-    col = mix(col, accent, smoothstep(0.65, 0.83, f) * 0.14);
+    col = mix(col, accent, smoothstep(0.65, 0.83, f) * mix(0.14, 0.45, u_party));
 
     // ── Cursor glow — soft radial bloom following the mouse ──────────────────
     vec2 mouseA = vec2(u_mouse.x * aspect, u_mouse.y);
@@ -194,6 +200,12 @@ function showFallback() {
   if (canvas) canvas.style.display = 'none';
   orb1.style.opacity = '1';
   orb2.style.opacity = '1';
+
+  window.addEventListener('party-mode', (e) => {
+    const on = (e as CustomEvent<boolean>).detail;
+    orb1.classList.toggle('party-orb', on);
+    orb2.classList.toggle('party-orb', on);
+  });
 
   if (!wantsLess) {
     let raf: number;
@@ -256,6 +268,13 @@ if (isMobile || wantsLess) {
       const uMouse  = gl.getUniformLocation(prog, 'u_mouse');
       const uClick  = gl.getUniformLocation(prog, 'u_click');
       const uCtime  = gl.getUniformLocation(prog, 'u_ctime');
+      const uParty  = gl.getUniformLocation(prog, 'u_party');
+
+      // Party mode eases in/out instead of snapping
+      let party = 0, partyTarget = 0;
+      window.addEventListener('party-mode', (e) => {
+        partyTarget = (e as CustomEvent<boolean>).detail ? 1 : 0;
+      });
 
       // Smooth mouse — lerp toward target each frame
       let mx = 0.5, my = 0.5;
@@ -310,6 +329,8 @@ if (isMobile || wantsLess) {
         gl!.uniform2f(uMouse, mx, my);
         gl!.uniform2f(uClick, clickX, clickY);
         gl!.uniform1f(uCtime, ctime);
+        party += (partyTarget - party) * 0.05;
+        gl!.uniform1f(uParty, party);
         gl!.drawArrays(gl!.TRIANGLES, 0, 6);
       }
 
@@ -322,5 +343,57 @@ if (isMobile || wantsLess) {
       });
     }
   }
+}
+</script>
+
+<script>
+// ── Sparkles on the hero name (after Josh Comeau's <Sparkles>) ─────────────
+const host = document.getElementById('hero-name');
+const COLORS = ['#4ee0ad', '#16c98a', '#f4f4f5', '#d4915e'];
+const STAR = 'M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z';
+
+const rand = (min: number, max: number) => Math.random() * (max - min) + min;
+
+function spawn(persist = false) {
+  if (!host) return;
+  const size = rand(16, 32);
+  const el = document.createElement('span');
+  el.className = 'sparkle';
+  el.setAttribute('aria-hidden', 'true');
+  el.style.width = el.style.height = `${size}px`;
+  el.style.left = `${rand(-4, 100)}%`;
+  el.style.top = `${rand(-10, 90)}%`;
+  const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+  el.innerHTML = `<svg viewBox="0 0 68 68" fill="${color}"><path d="${STAR}"/></svg>`;
+  host.appendChild(el);
+  if (!persist) setTimeout(() => el.remove(), 900);
+}
+
+if (host) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer: number | undefined;
+  let visible = true;
+
+  const loop = () => {
+    // Random interval → organic, not metronomic
+    timer = window.setTimeout(() => {
+      if (visible && !document.hidden) spawn();
+      loop();
+    }, rand(250, 700));
+  };
+
+  const start = () => {
+    host.querySelectorAll('.sparkle').forEach((s) => s.remove());
+    clearTimeout(timer);
+    if (reduce.matches) {
+      for (let i = 0; i < 3; i++) spawn(true); // static sparkles, no motion
+    } else {
+      loop();
+    }
+  };
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(host);
+  reduce.addEventListener('change', start);
+  start();
 }
 </script>

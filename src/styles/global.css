@@ -360,3 +360,98 @@ body {
   font-family: var(--font-mono);
   margin-bottom: 1rem;
 }
+
+/* ─── Sparkles (hero name) ──────────────────────────────────────────── */
+.sparkle-wrap {
+  position: relative;
+  display: inline-block;
+}
+.sparkle-wrap > .sparkle-text {
+  position: relative;
+  z-index: 1;
+}
+.sparkle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+.sparkle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle {
+    animation: sparkle-grow 0.8s ease-in-out forwards;
+  }
+  .sparkle svg {
+    animation: sparkle-spin 0.9s linear forwards;
+  }
+}
+@keyframes sparkle-grow {
+  0%   { transform: scale(0); }
+  50%  { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+@keyframes sparkle-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(180deg); }
+}
+
+/* ─── Toast (easter eggs, copy confirmations) ───────────────────────── */
+.fun-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(19, 19, 22, 0.92);
+  backdrop-filter: blur(8px);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.fun-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Party mode fallback (no WebGL): hue-cycle the CSS orbs */
+@media (prefers-reduced-motion: no-preference) {
+  .party-orb {
+    animation: party-hue 3s linear infinite;
+  }
+}
+@keyframes party-hue {
+  from { filter: hue-rotate(0deg) saturate(2); }
+  to   { filter: hue-rotate(360deg) saturate(2); }
+}
+
+/* ─── Copy-email label swap — both labels share one grid cell so the
+       button keeps the width of the wider one and never jumps ───────────── */
+.copy-swap {
+  display: inline-grid;
+}
+.copy-swap > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.copy-swap .copy-done {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.is-copied .copy-swap .copy-idle {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.is-copied .copy-swap .copy-done {
+  opacity: 1;
+  transform: translateY(0);
+}

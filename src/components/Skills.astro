@@ -1,5 +1,8 @@
 ---
 // Map skill names to their svgl icon filenames (dark variants for dark bg)
+// Logos drawn black-on-transparent: flip them so they read on the dark background
+const invertIcons = new Set(["nextjs"]);
+
 const iconMap: Record<string, string> = {
   "TypeScript": "typescript",
   "JavaScript": "javascript",
@@ -115,7 +118,7 @@ const categories = [
                     alt=""
                     width="14"
                     height="14"
-                    class="tech-badge-icon"
+                    class:list={["tech-badge-icon", { invert: invertIcons.has(iconMap[skill]) }]}
                     loading="lazy"
                   />
                 )}

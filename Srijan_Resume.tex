@@ -55,7 +55,7 @@
 % Custom commands
 \newcommand{\resumeItem}[1]{
   \item\small{
-    {#1 \vspace{-2pt}}
+    {#1\vspace{-2pt}}
   }
 }
 
@@ -101,124 +101,126 @@
     \textbf{\Huge \scshape Srijan} \\ \vspace{1pt}
     \small +91 8434279769 $|$ \href{mailto:srijandev01@gmail.com}{\underline{srijandev01@gmail.com}} $|$
     \href{https://portfolio.bysrijan.com}{\underline{portfolio.bysrijan.com}} $|$
-    \href{https://github.com/Srijan-t0d0}{\underline{github.com/Srijan-t0d0}}
+    \href{https://github.com/Srijan-t0d0}{\underline{github.com/Srijan-t0d0}} $|$
+    \href{https://www.linkedin.com/in/srijan-930758313/}{\underline{LinkedIn}}
 \end{center}
 
 %-----------SUMMARY-----------
 \section{Summary}
 \resumeItemListStart
-\resumeItem{Wrote the first commit at Vubo and built the codebase from scratch; promoted to lead after 4 months. Now own product architecture, code review, and technical direction for an AI video platform integrating 45+ models (Kling, Seedance, Gemini, Flux Pro) and serving thousands of creators.}
-\resumeItem{Strong in DevOps and infrastructure as well: built preview deployments with Docker, Caddy, and GitHub Actions that sleep and wake on request, and wrote Terraform for on-demand staging infra that cut AWS cost by 30\%.}
-\resumeItem{Full-stack across TypeScript, Next.js, Python, and SQL: from product features and API design to AWS Lambda rendering pipelines, BullMQ job queues, PostgreSQL, and Redis.}
-\resumeItem{Strong in system design and developer tooling: type-safe RouteBuilder across 70+ API routes, Turborepo monorepo migration, and a RAG-powered knowledge graph on Cloudflare's free tier.}
-\resumeItem{Shipped 8 production SaaS products end-to-end; most recent (Social Claw) includes multi-platform post scheduling, keyword-triggered DM automation, 4-tier subscription billing via Polar, and 80+ backend tests in CI.}
+\resumeItem{Full-stack and infrastructure engineer building AI products at HeaveCorp. Previously a founding and lead engineer at Vubo, owning architecture and code review for a 7-person team. Work spans product interfaces, backend APIs, asynchronous video processing, deployment automation, and agent tooling in TypeScript, Python, and SQL.}
 \resumeItemListEnd
-
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Indian Institute of Technology Madras}{Chennai, India}
-      {Bachelor of Science in Data Science and Applications}{Aug. 2022 -- Sep. 2026}
-    \resumeSubItem{\textbf{Online degree program for working professionals}, currently pursuing while working full-time as founding engineer at Vubo}
-    \resumeSubItem{\textbf{Certification:} CS50x, Harvard University's Introduction to Computer Science}
-  \resumeSubHeadingListEnd
-
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Founding Engineer $\rightarrow$ Lead Engineer}{Oct. 2024 -- Present}
-      {Vubo, AI Video Generation Platform (\href{https://vubo.ai}{\underline{vubo.ai}})}{Remote}
+      {Full-Stack Engineer}{May 2026 -- Present}
+      {HeaveCorp}{Remote}
       \resumeItemListStart
-        \resumeItem{Wrote the first commit and built the codebase from scratch; promoted to lead after 4 months, now owning architecture, code review, and technical direction for a 7-person engineering team serving thousands of creators}
-        \resumeItem{Built preview deployment system with Docker, Caddy, and GitHub Actions so ephemeral environments sleep and wake on request, keeping review apps available without paying for idle compute}
-        \resumeItem{Wrote Terraform for staging infrastructure that can be created or destroyed on demand, reducing AWS spend by 30\% versus keeping staging always running}
-        \resumeItem{Orchestrated async AI video pipeline using fal.ai, Replicate, and Remotion on AWS Lambda; integrated 45+ models (Kling, Seedance, Gemini, Flux Pro) with prompt engineering to ensure consistent generation quality across 1,000+ processed videos}
-        \resumeItem{Developed distributed background job system using Inngest and BullMQ for media processing, credit management, and workflow orchestration at scale}
-        \resumeItem{Shipped backend features in TypeScript: subscription logic, atomic credit deduction, rate limiting, referral system, and internal admin tooling; backed by PostgreSQL (RDS) and Redis (ElastiCache)}
-        \resumeItem{Built social scheduling with OAuth across 4 platforms (Meta, TikTok, YouTube), enabling creators to publish directly from the app and eliminating dependency on external scheduling tools}
-        \resumeItem{Engineered a type-safe RouteBuilder abstraction reused across 70+ API routes, centralising auth, workspace scoping, rate limiting, and tracing while eliminating per-route boilerplate across the entire API surface}
-        \resumeItem{Integrated OpenTelemetry tracing and PostHog analytics; optimized CI/CD with GitHub Actions caching and automated CloudFront invalidations; migrated to Turborepo monorepo with React 19 + Partial Pre-Rendering}
+        \resumeItem{Built multimodal video analysis that predicts hook strength and engagement, with scores computed in code rather than by the model}
+        \resumeItem{Wrote a TypeScript evaluation harness with fixed dev/test splits and cached predictions, so prompt changes are tested on held-out data}
+        \resumeItem{Exposed creator-research workflows to AI assistants as scoped MCP tools behind OAuth/PKCE}
+        \resumeItem{Tied every creator tool to subscription checks and usage credits on Supabase and Stripe}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Full-Stack Engineer}{Oct. 2024 -- Dec. 2024}
+      {Founding Engineer $\rightarrow$ Lead Engineer}{Sep. 2024 -- Apr. 2026}
+      {Vubo, AI Video Generation Platform}{Remote}
+      \resumeItemListStart
+        \resumeItem{Joined as one of the first engineers and built the initial product; promoted to lead after six months, owning architecture, code review, and technical hiring for a 7-person team}
+        \resumeItem{Built the Reddit story template end to end; it became the platform's most-used template}
+        \resumeItem{Led a generation gateway across 45+ image and video models, with per-plan rate limits, Redis concurrency caps, model fallbacks, and refunds on failed jobs}
+        \resumeItem{Caught users being charged up to 40 credits for jobs priced at 5, pushed refunds, then made credit allocation atomic on payment-confirmed webhooks}
+        \resumeItem{Moved every live template onto a shared asset library, and removed 167 MB of inline image data that had pushed the database to 100\% CPU}
+        \resumeItem{Set up OpenTelemetry tracing and canonical log lines: one structured Pino event per request and generation job, tagged with its trace ID}
+        \resumeItem{Extended the BullMQ and Remotion render worker on AWS Lambda with render metadata and webhooks}
+        \resumeItem{Wrote one-command Terraform scripts to bring staging up and down on demand, drove PR preview deployments, and added ECR layer caching and a VPN tunnel to RDS for CI builds}
+        \resumeItem{Built a Remotion timeline editor for video, images, audio, and captions, with matching captions in preview and export}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Full-Stack Engineer}{Sep. 2024 -- Feb. 2025}
       {MrXP, Home Services Marketplace (\href{https://mrxp.com}{\underline{mrxp.com}})}{Remote}
       \resumeItemListStart
-        \resumeItem{Optimized slow PostgreSQL queries on expert search and dashboard endpoints (indexing, query rewrites, N+1 elimination), cutting P95 response times and database load on the highest-traffic paths}
-        \resumeItem{Added multi-layer caching (build-time static generation for categories/services, search result caching, server-side) that reduced runtime API calls by \textasciitilde{}100x and measurably lowered infrastructure cost}
-        \resumeItem{Converted expert profiles, search results, and dashboard from CSR to SSR, eliminating redundant re-renders and improving perceived load times on high-traffic pages}
-        \resumeItem{Shipped SEO fundamentals: dynamic meta tags on expert and search pages, XML sitemap, category landing pages for organic indexing, server-side pagination, and DNS prefetching}
-        \resumeItem{Migrated codebase to TypeScript and restructured Navbar, search, and category components into proper Next.js patterns}
+        \resumeItem{Sped up PostgreSQL search and dashboard queries with indexes, query rewrites, and N+1 fixes, plus cached search results}
+        \resumeItem{Built the sitemap, moved search results and the expert dashboard to server-side rendering with page metadata, and added TypeScript support}
       \resumeItemListEnd
 
     \resumeSubheading
       {Freelance Full-Stack Engineer}{Feb. 2024 -- Jan. 2025}
       {Self-Employed}{Remote}
       \resumeItemListStart
-        \resumeItem{Designed and built client websites end-to-end, from UI implementation to production deployment and custom domain configuration}
-        \resumeItem{Set up CI/CD pipelines (GitHub Actions) for client projects, automating build, test, and deployment workflows to reduce manual release overhead}
-        \resumeItem{Managed web hosting infrastructure for multiple clients: server provisioning, SSL/TLS setup, Nginx reverse proxying, and ongoing uptime monitoring}
+        \resumeItem{Built an event ticketing site with Razorpay payments, QR-coded PDF tickets, and a QR scanner for check-in at the door (Next.js, Prisma)}
+        \resumeItem{Built and deployed a job portal on the MERN stack (MongoDB, Express, React, Node.js)}
+        \resumeItem{Built and deployed client websites end to end, from GitHub Actions pipelines to server setup, TLS, and Nginx}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
 
 %-----------PROJECTS-----------
+\newpage
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Social Claw} $|$ \emph{Next.js 16, Convex, Better Auth, Turborepo, Polar, Cloudflare R2} $|$ \href{https://social-claw-web.vercel.app}{\underline{Live}}}{2025}
+          {\textbf{Agent Environments} $|$ \emph{Python, MCP, Harbor, Postgres, React, Playwright, Docker, pytest} $|$ \href{https://github.com/Srijan-t0d0/agent-envs}{\underline{GitHub}}}{2026}
           \resumeItemListStart
-            \resumeItem{Built a full production social media management SaaS solo: multi-platform post composer with Cloudflare R2 media uploads, keyword-triggered DM automation engine with follow-gating and tracked links, and interactive scheduling calendar}
-            \resumeItem{Integrated 4-tier subscription billing via Polar; shipped with 80+ backend tests (Vitest) and a full CI/CD pipeline for production-grade quality from day one}
+            \resumeItem{Built 3 reinforcement learning (RL) environments with 8 tasks for training and testing AI agents: a helpdesk, a Slack-style workspace, and an offline Linux desktop}
+            \resumeItem{Cut agent cost by up to 4$\times$ by giving agents Model Context Protocol (MCP) tools, measured over 70+ paid trials against screenshot and browser-code agents (5/5 vs.\ 4/5 and 2/5 on the hardest task)}
+            \resumeItem{Wrote a Python rollout engine that gives each attempt a fresh Postgres database and a network-isolated Docker microVM, with deadlines, cancellation, and crash recovery that leave no containers behind}
+            \resumeItem{Blocked reward hacking by grading only final database and file state, and by requiring every task to fail do-nothing, near-miss, and cheating runs before paid trials}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Internet Mindmap} $|$ \emph{Next.js, Hono, Neon Postgres, pgvector, Workers AI, Vercel AI SDK, WXT} $|$ \href{https://internet-mindmap.vercel.app}{\underline{Live}}}{2025}
+          {\textbf{Voice Agent for Small Businesses} $|$ \emph{Python, OpenAI Realtime, LiveKit, Next.js, SQLite, Docker, Railway} $|$ \href{https://github.com/Srijan-t0d0/voice-agent}{\underline{GitHub}}}{2026}
           \resumeItemListStart
-            \resumeItem{Built a full RAG pipeline: Chrome extension captures pages, a Cloudflare Workflow extracts content, generates 768-dim embeddings via EmbeddingGemma-300M, chunks long articles (6k chars / 500 overlap), and stores vectors in Neon Postgres with HNSW indexing for cosine similarity search}
-            \resumeItem{Implemented HyDE (Hypothetical Document Embeddings) for chat queries, CRAG retry with query rewriting when relevance drops below threshold, and tag-graph hops to surface related items, all streamed via Vercel AI SDK with bracket-reference source citations}
-            \resumeItem{Designed a migration-proof embedding registry with active/shadow provider pattern: new models embed in parallel without downtime, then a config flip switches query-time provider with zero code change and zero user-visible downtime}
+            \resumeItem{Led a 4-person team building a phone agent that answers small-business enquiries, books callbacks, and hands hard cases to staff; wrote $\sim$60\% of the code}
+            \resumeItem{Built the dataset: 3 fictional businesses, 120 call scenarios, and 150 CRM contacts, with a gold CRM end state for each scenario so runs are scored exactly}
+            \resumeItem{Built the evaluation harness: simulated callers, CRM end-state diffs, an LLM judge, and a cost ledger that caps every paid batch; hand-checked grades after finding the judge wrong on most failed calls}
+            \resumeItem{Checked every agent tool call in code (confirmed caller, a fresh ``yes'', allowed values, all-or-nothing writes) and allowed outbound calls only with consent and within calling hours, so the model can never approve a write}
+            \resumeItem{Raised voice task success from 38\% to 89\% on held-out tasks by moving caller identity into the phone system; chose one realtime agent after a multi-agent design used 55\% more model calls with no gain}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Reddit MCP Server} $|$ \emph{TypeScript, MCP SDK, Hono, Cloudflare Workers, Zod, Bun} $|$ \href{https://reddit-mcp.chaturchacharost.workers.dev/}{\underline{Live}}}{2025}
+          {\textbf{PostHop} $|$ \emph{Next.js 16, Convex, Better Auth, Turborepo, Polar, Cloudflare R2} $|$ \href{https://posthop.app}{\underline{Live}}}{2026}
           \resumeItemListStart
-            \resumeItem{Built a Model Context Protocol server exposing Reddit data through 7 tools (search, posts, subreddits, users, multi-feed aggregation) with Zod-validated schemas across 4 deployment targets: stdio, Streamable HTTP, REST API, and Apify Actor}
-            \resumeItem{Engineered stale-while-revalidate caching with in-flight request deduplication and metrics tracking; deployed to Cloudflare Workers edge with cross-runtime support (Bun, Node.js, CF Workers)}
+            \resumeItem{Launched a SaaS that lets creators schedule one post to 7 platforms and auto-DM anyone who comments a keyword, with Claude-written replies, follow-gating, and tracked links; 4 paid plans}
+            \resumeItem{Let AI agents schedule posts and run DM campaigns through a 23-tool MCP server with OAuth scopes; idempotency keys stop a retried write from posting twice}
+            \resumeItem{Retried failed publishes up to 3 times with exponential backoff, and queued DMs past 700 per hour per account to stay under Meta's 750 limit}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Visual App Builder} $|$ \emph{React, React Flow, Hono, Mastra, OpenRouter, Zustand, Drizzle, SQLite}}{2025}
+          {\textbf{Internet Mindmap} $|$ \emph{Next.js, Hono, Neon Postgres, pgvector, Workers AI, Vercel AI SDK, WXT} $|$ \href{https://internet-mindmap.vercel.app}{\underline{Live}}}{2026}
           \resumeItemListStart
-            \resumeItem{Visual workflow builder that converts drag-and-drop canvases into production Next.js 16 projects via a 6-agent code generation pipeline with fan-out parallelization (concurrency 4) and rule-based skill dispatch, runs on free-tier LLMs (\$0 cost)}
-            \resumeItem{Two-pass validation (static import/dep checker + in-memory bash-tool sandbox) with SSE progress streaming and per-agent SQLite telemetry tracking model, tokens, latency, and finish reason}
+            \resumeItem{Built a tool that saves any webpage with one click and lets your AI agent answer questions about it later, through a 3-tool MCP server (search, fetch, save URL) with OAuth}
+            \resumeItem{Answered with cited sources using hybrid RAG search (vector, full-text, and reranking), and shrank indexed text by $\sim$40\% by stripping HTML before embedding}
+            \resumeItem{Ran on \$0/month infrastructure, with an embedding registry that swaps models with zero downtime; each change is scored on a 41-case retrieval eval before reindexing}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Emotion Classifier} $|$ \emph{PyTorch, Transformers, BERT, DeBERTa, BiLSTM, Gradio} $|$ \href{https://huggingface.co/spaces/Srijant0d0/emotion-classifier}{\underline{Live}} $|$ \href{https://github.com/Srijan-t0d0/deep-learning-project}{\underline{GitHub}}}{2025}
+          {\textbf{Reddit MCP Server} $|$ \emph{TypeScript, MCP SDK, Hono, Vercel, Zod, Bun} $|$ \href{https://reddit-mcp.bysrijan.com/}{\underline{Live}} $|$ \href{https://github.com/Srijan-t0d0/reddit-mcp}{\underline{GitHub}}}{2026}
           \resumeItemListStart
-            \resumeItem{Compared 4 NLP models (BERT, DeBERTa, BiLSTM-Attention, custom TextCNN) on multi-class emotion classification. Deployed the best as a Gradio app on HuggingFace Spaces}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Self-Hosting Infrastructure} $|$ \emph{Go, Docker, Nginx, Prometheus, Grafana} $|$ \href{https://github.com/Srijan-t0d0/self-web-hosting}{\underline{GitHub}}}{2024}
-          \resumeItemListStart
-            \resumeItem{Runs multiple side projects on a home server: Docker Compose for containers, Nginx as reverse proxy, a custom DDNS updater written in Go, and Prometheus + Grafana for monitoring}
+            \resumeItem{Gave AI agents live Reddit access (search, posts, subreddits, users) through 7 MCP tools, caching responses for 10 min to 48 h with stale-while-revalidate and request deduplication to stay under Reddit's rate limits}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
 
-%
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Indian Institute of Technology Madras}{Chennai, India}
+      {Bachelor of Science in Data Science and Applications}{Expected Apr. 2027}
+    \resumeSubItem{\textbf{Online degree program for working professionals}, pursuing alongside engineering work}
+    \resumeSubItem{\textbf{Certification:} CS50x, Harvard University's Introduction to Computer Science}
+  \resumeSubHeadingListEnd
+
 %-----------PROGRAMMING SKILLS-----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: TypeScript, JavaScript, Python, Go, SQL, HTML/CSS, Bash, C} \\
-     \textbf{Frameworks}{: Next.js 16, React 19, Astro, Hono, Express.js, Flask, Tailwind CSS v4, tRPC, GraphQL, Remotion} \\
-     \textbf{Backend \& Data}{: PostgreSQL, Drizzle ORM, Prisma, Convex, Redis, BullMQ, Inngest, MongoDB, Socket.IO, Cloudflare D1, KV Storage} \\
-     \textbf{AI/ML}{: PyTorch, Vercel AI SDK, LangChain, MCP SDK, Mastra, Cloudflare Workers AI, RAG, HyDE, pgvector, Embeddings, scikit-learn, OpenAI, Gemini, Mistral, OpenRouter, fal.ai, Replicate, Prompt Engineering, Browser Extension APIs} \\
-     \textbf{Infrastructure}{: AWS (EC2, ECS, EKS, Lambda, S3, ECR, RDS, CloudFront, IAM, VPC, ElastiCache, ALB, WAF, CloudWatch), Cloudflare Workers, Terraform, Docker, Kubernetes, Nginx, Caddy, Turborepo, GitHub Actions, Linux} \\
-     \textbf{Observability \& Auth}{: OpenTelemetry, Prometheus, Grafana, CloudWatch, PostHog, Weights \& Biases, Better Auth, Auth.js, OAuth}
+     \textbf{Languages}{: TypeScript, Python, JavaScript, SQL, Go, Bash} \\
+     \textbf{Product \& Backend}{: React, Next.js, Hono, Flask, PostgreSQL, Redis, BullMQ, Prisma, Drizzle, Remotion} \\
+     \textbf{AI \& Agent Tools}{: MCP, agent evaluation (Harbor), Playwright, RAG, pgvector, PyTorch, structured model outputs} \\
+     \textbf{Infrastructure \& Reliability}{: AWS, Azure, Docker, Terraform, Cloudflare Workers, GitHub Actions, Turborepo, OpenTelemetry, OAuth}
     }}
  \end{itemize}
 

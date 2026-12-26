@@ -9,7 +9,7 @@ const featured = [
       { value: "1000s", label: "Active Creators" },
     ],
     problem: "Creators wanted AI-generated videos but had to jump between tools for scripting, generating, and rendering.",
-    solution: "Wrote the first commit and built the codebase from scratch. Integrated 45+ AI models (Kling, Seedance, Gemini, Flux Pro), architected Remotion-based server-side video rendering on AWS Lambda, and set up BullMQ async job queues for reliable render processing. Promoted to lead after 4 months.",
+    solution: "Joined as one of the first engineers and built the initial product. Integrated 45+ AI models (Kling, Seedance, Gemini, Flux Pro), architected Remotion-based server-side video rendering on AWS Lambda, and set up BullMQ async job queues for reliable render processing. Promoted to lead after six months.",
     impact: "Thousands of creators on the platform. Lead a 7-person engineering team. Drove migration to Next.js 16 with Partial Pre-Rendering and Turborepo while shipping new model integrations in parallel.",
     tech: ["Next.js 16", "React 19", "TypeScript", "Remotion", "fal.ai", "Replicate", "Inngest", "BullMQ", "AWS Lambda", "Drizzle ORM", "PostgreSQL", "Redis", "PostHog", "Turborepo"],
     github: null,
@@ -20,6 +20,38 @@ const featured = [
       poster: "https://media.bysrijan.com/vubo-demo-poster.jpg",
     },
     highlight: "Lead Engineer · 7-person team · 45+ AI models",
+  },
+  {
+    title: "Agent Environments",
+    metrics: [
+      { value: "3", label: "RL Environments" },
+      { value: "4", label: "Ways Agents Act" },
+      { value: "Up to 4×", label: "Cheaper with MCP" },
+    ],
+    problem: "Agent benchmarks often grade what the agent says it did. To compare tools, screenshots and code fairly, you need the same realistic task, a fresh world each time, and a grader that checks the actual end state.",
+    solution: "Built three reinforcement learning (RL) environments with 8 tasks: a helpdesk with refund and escalation rules, a Slack-like workspace with its own API, React client and seeded people, and a disposable Linux desktop behind a no-egress firewall. Agents act through MCP tools, screenshots, sandboxed browser code, or mouse and keyboard. A Python rollout engine gives each attempt a fresh Postgres database and a network-isolated Docker microVM, with deadlines, cancellation and crash recovery that leave no containers behind. Tasks run as Harbor jobs, and graders read the final database or file state.",
+    impact: "Every task must pass before any paid run: a scripted success per access mode, a do-nothing run that fails, and near-miss and cheating runs that fail. Across 70+ paid trials on the same tasks, MCP was 2–4× cheaper than screenshots or browser code, and only join-then-reply separated the modes (MCP 5/5, screenshots 4/5, browser code 2/5).",
+    tech: ["Python", "MCP", "Harbor", "Postgres", "React", "Playwright", "Docker", "pytest", "uv"],
+    github: "https://github.com/Srijan-t0d0/agent-envs",
+    live: null,
+    favicon: null,
+    highlight: "RL environments · MCP, screenshots, browser code, desktop · state-based graders",
+  },
+  {
+    title: "Voice Agent for Small Businesses",
+    metrics: [
+      { value: "89%", label: "Held-out Task Success" },
+      { value: "120", label: "Call Scenarios" },
+      { value: "4", label: "Engineers Led" },
+    ],
+    problem: "Small businesses miss calls and lose leads. A voice agent can pick up, but it has to get CRM writes right: the right person, the right record, and only after the caller says yes.",
+    solution: "Led a 4-person team and wrote most of the code. Built the dataset (3 fictional businesses, 120 call scenarios, 150 CRM contacts, each scenario with a gold CRM end state), the evaluation harness (simulated callers, CRM end-state diffs, an LLM judge, a cost ledger that caps paid batches), and the code that checks every tool call before it touches the CRM. The final agent is OpenAI Realtime speech-to-speech with tool calls, served from a Next.js and LiveKit app on Railway.",
+    impact: "Voice task success went from 38% to 89% on held-out tasks after caller identity moved into the phone system and the prompt was rewritten as if-then steps. A multi-agent design used 55% more model calls and made 3× more false \"done\" claims with no gain, and a speech-to-text pipeline took 5.5 s to reply vs 1.9 s, so we shipped one realtime agent.",
+    tech: ["Python", "OpenAI Realtime", "LiveKit", "Next.js", "SQLite", "Docker", "Railway"],
+    github: "https://github.com/Srijan-t0d0/voice-agent",
+    live: null,
+    favicon: null,
+    highlight: "Team lead · voice agent · dataset, eval harness, tool validation",
   },
   {
     title: "PostHop",
@@ -57,13 +89,6 @@ const featured = [
 
 const other = [
   {
-    title: "Visual App Builder",
-    description: "Visual workflow builder → production Next.js 16 projects. 6-agent code generation pipeline with fan-out parallelization, rule-based skill dispatch, two-pass validation, and SSE progress streaming. $0 cost on free-tier LLMs.",
-    tech: ["React", "React Flow", "Hono", "Mastra", "OpenRouter", "Zustand", "Drizzle", "SQLite"],
-    github: null,
-    live: null,
-  },
-  {
     title: "Reddit MCP Server",
     description: "Model Context Protocol server for Reddit with 7 tools, caching for anonymous requests, and REST and HTTP MCP endpoints. Hosted on Vercel with Bun proxy support and bearer authentication.",
     tech: ["TypeScript", "MCP SDK", "Hono", "Vercel", "Zod", "Bun"],
@@ -71,39 +96,11 @@ const other = [
     live: "https://reddit-mcp.bysrijan.com/",
   },
   {
-    title: "Blockchain from Scratch",
-    description: "Bitcoin-like blockchain with SHA-256 proof-of-work mining, Ed25519 transaction signing, and WebSocket-based consensus between miners and a central server.",
-    tech: ["JavaScript", "WebSocket", "Crypto", "React"],
-    github: "https://github.com/Srijan-t0d0/blockchain-from-scratch",
-    live: null,
-  },
-  {
     title: "Emotion Classifier",
     description: "NLP emotion classifier comparing BERT, DeBERTa, BiLSTM-Attention, and a custom TextCNN. Deployed as a Gradio web app.",
     tech: ["PyTorch", "Transformers", "Gradio", "Python"],
     github: "https://github.com/Srijan-t0d0/deep-learning-project",
     live: "https://huggingface.co/spaces/Srijant0d0/emotion-classifier",
-  },
-  {
-    title: "Multi-Chain HD Wallet",
-    description: "Non-custodial crypto wallet supporting BTC, ETH, SOL. Implements BIP-39 mnemonics and BIP-44 derivation paths from scratch.",
-    tech: ["TypeScript", "React 19", "Web3"],
-    github: "https://github.com/Srijan-t0d0/multi-chain-hd-wallet",
-    live: "https://multi-chain-hd-wallet.vercel.app",
-  },
-  {
-    title: "Self Web Hosting",
-    description: "Serve websites directly from your machine. A lightweight Go server handling HTTP routing with minimal resource usage.",
-    tech: ["Go", "Networking", "HTTP"],
-    github: "https://github.com/Srijan-t0d0/self-web-hosting",
-    live: null,
-  },
-  {
-    title: "Claude Throttle",
-    description: "Check if you're in the time window when Claude's session limit is reduced.",
-    tech: ["JavaScript", "API", "Vercel"],
-    github: "https://github.com/Srijan-t0d0/claude-throttle",
-    live: "https://claude-throttle.vercel.app",
   },
 ];
 ---
@@ -123,7 +120,7 @@ const other = [
           {/* ── Header: Logo + Title + Role + Live ── */}
           <div class="flex items-start justify-between gap-4 mb-7">
             <div class="flex items-start gap-3.5">
-              <div class="w-12 h-12 rounded-xl bg-bg-primary border border-border-subtle/50 flex items-center justify-center shrink-0 shadow-lg shadow-black/25">
+              <div data-boop class="w-12 h-12 rounded-xl bg-bg-primary border border-border-subtle/50 flex items-center justify-center shrink-0 shadow-lg shadow-black/25">
                 {project.favicon ? (
                   <img
                     src={project.favicon}

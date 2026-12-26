@@ -69,6 +69,74 @@ import Footer from '../components/Footer.astro';
       });
     });
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // ─── Boop — springy nudge on an icon when its parent is hovered ─────────
+    // Fires on hover only (decorative; keyboard users already get focus rings).
+    // The icon springs back on its own, regardless of when the mouse leaves.
+    const BOOP_TRIGGERS = '.btn-press, .tech-badge, [data-boop], a.card-glow, button[data-demo-open], a.group\\/live';
+    document.querySelectorAll<HTMLElement>(BOOP_TRIGGERS).forEach((trigger) => {
+      const target = trigger.querySelector<HTMLElement | SVGElement>('svg, img');
+      if (!target) return;
+      let running: Animation | null = null;
+      trigger.addEventListener('mouseenter', () => {
+        if (reduceMotion.matches || running) return;
+        const dir = Math.random() > 0.5 ? 1 : -1;
+        running = target.animate(
+          [
+            { transform: 'rotate(0deg) scale(1)' },
+            { transform: `rotate(${14 * dir}deg) scale(1.18)`, offset: 0.3 },
+            { transform: `rotate(${-6 * dir}deg) scale(0.96)`, offset: 0.6 },
+            { transform: `rotate(${2 * dir}deg) scale(1.02)`, offset: 0.82 },
+            { transform: 'rotate(0deg) scale(1)' },
+          ],
+          { duration: 480, easing: 'ease-out' }
+        );
+        running.onfinish = running.oncancel = () => { running = null; };
+      });
+    });
+
+    // ─── Toast helper ───────────────────────────────────────────────────────
+    let toastEl: HTMLDivElement | null = null;
+    let toastTimer: number | undefined;
+    function toast(msg: string) {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'fun-toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      requestAnimationFrame(() => toastEl!.classList.add('is-visible'));
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toastEl!.classList.remove('is-visible'), 2800);
+    }
+
+    // ─── Konami code → party mode (rainbow hero shader) ─────────────────────
+    const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let konamiPos = 0;
+    let partyOn = false;
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      konamiPos = key === KONAMI[konamiPos] ? konamiPos + 1 : (key === KONAMI[0] ? 1 : 0);
+      if (konamiPos === KONAMI.length) {
+        konamiPos = 0;
+        partyOn = !partyOn;
+        window.dispatchEvent(new CustomEvent('party-mode', { detail: partyOn }));
+        toast(partyOn ? '🌈 party mode unlocked. Same code to exit.' : 'back to business 🫡');
+        if (partyOn) window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+    });
+
+    // ─── Hello, fellow dev ──────────────────────────────────────────────────
+    console.log(
+      '%c👋 hey, you opened devtools.%c\nSince you\'re here: try ↑ ↑ ↓ ↓ ← → ← → B A on the page.',
+      'color:#4ee0ad;font-size:14px;font-weight:bold;',
+      'color:#a1a1aa;font-size:12px;'
+    );
+
     // ─── Subtle tilt on featured project cards ──────────────────────────────
     document.querySelectorAll<HTMLElement>('article.project-featured').forEach((card) => {
       card.addEventListener('mousemove', (e) => {

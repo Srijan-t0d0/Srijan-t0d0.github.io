@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "resume": "tectonic Srijan_Resume.tex && mv Srijan_Resume.pdf public/Srijan_Resume.pdf"
+    "resume": "tectonic Srijan_Resume.tex && mv Srijan_Resume.pdf public/Srijan_Resume.pdf",
+    "resume_web3": "tectonic resume_web3.tex && mv resume_web3.pdf public/Srijan_Resume_web3.pdf"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
